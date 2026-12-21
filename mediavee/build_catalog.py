@@ -2,10 +2,15 @@
 
 Usage: python3 mediavee/build_catalog.py <upstream models.json> <overlay.json> <output>
 An overlay entry whose id upstream already lists is skipped, so upstream's own entry wins once it lands.
+RETIRED models are left out.
 """
 
 import json
 import sys
+
+# Anthropic answers 404 for it. CPA checks a Claude account with the first model without thinking, which was this
+# one, and the 404 marked healthy accounts in error for 12 hours.
+RETIRED = {"claude-3-5-haiku-20241022"}
 
 
 def build(upstream: dict, overlay: dict) -> dict:
@@ -15,6 +20,9 @@ def build(upstream: dict, overlay: dict) -> dict:
         known = {m["id"] for m in models}
         models += [e for e in entries if e["id"] not in known]
         out[section] = models
+    for section, models in out.items():
+        if isinstance(models, list):
+            out[section] = [m for m in models if m.get("id") not in RETIRED]
     return out
 
 
