@@ -10,4 +10,6 @@ merge cannot conflict.
 
 The overlay holds Muse Wonder Full, which Meta serves to Muse Code Power and Maximum subscriptions but
 upstream does not list, and GPT-6.3 Astra for the paid Codex plans until upstream adds it; it copies
-upstream's GPT-6.2 Astra parameters, without the web search flag no evidence backs yet. Remove an entry once upstream lists it; until then upstream's entry already wins.
+upstream's GPT-6.2 Astra parameters, without the web search flag no evidence backs yet. Claude Opus 5.6 and
+Sonnet 5.6 copy their 5.5 entries ahead of their release: Claude Code 2.1.354 names them and sends them the same
+request shape as 5.5. Remove an entry once upstream lists it; until then upstream's entry already wins.
