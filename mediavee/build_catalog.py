@@ -8,9 +8,9 @@ RETIRED models are left out.
 import json
 import sys
 
-# Anthropic answers 404 for it. CPA checks a Claude account with the first model without thinking, which was this
-# one, and the 404 marked healthy accounts in error for 12 hours.
-RETIRED = {"claude-3-5-haiku-20241022"}
+# Their provider answers 404 for them. CPA checks an account with its first model without thinking, which was one of
+# these, and the 404 marked healthy accounts in error for 12 hours.
+RETIRED = {"claude-3-5-haiku-20241022", "grok-build-0.1"}
 
 
 def build(upstream: dict, overlay: dict) -> dict:
