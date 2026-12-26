@@ -4,9 +4,9 @@ Mediavee's CPA reads its model catalog from this fork's `catalog` branch:
 `https://raw.githubusercontent.com/mediavee/cpa-models/catalog/models.json` (CPA `models.catalog`).
 
 That file is upstream's `models.json` plus the entries of `overlay.json` upstream does not list yet,
-built by `build_catalog.py`. The `catalog` workflow merges `router-for-me/models` into `main` every hour,
-rebuilds the catalog and pushes it when it changed. Upstream's `models.json` is never edited here, so the
-merge cannot conflict. Models Anthropic has retired are left out (`RETIRED` in `build_catalog.py`).
+built by `build_catalog.py`. Every hour the `catalog` workflow reads `models.json` from the tip of
+`router-for-me/models`, rebuilds the catalog and pushes it when it changed. It never writes to `main`, whose own
+copy of `models.json` is not used. Models Anthropic has retired are left out (`RETIRED` in `build_catalog.py`).
 
 The overlay holds Muse Wonder Full, which Meta serves to Muse Code Power and Maximum subscriptions but
 upstream does not list, and GPT-6.3 Astra for the paid Codex plans until upstream adds it; it copies
